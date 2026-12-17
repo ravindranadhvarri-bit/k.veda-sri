@@ -1,0 +1,103 @@
+.about-section {
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+@media (min-width: 58rem) {
+  .about-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+}
+
+.about-meta-list {
+  margin: 2.5rem 0 0;
+  border-block-start: 1px solid var(--rule-light);
+}
+
+.about-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.95rem;
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.about-meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-obsidian-subtle);
+}
+
+.about-meta-item dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-obsidian);
+}
+
+.about-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.about-quote-block {
+  padding-block-end: clamp(2rem, 3.5vw, 2.75rem);
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.about-quote-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-teal-dark);
+  margin-block-end: 1.1rem;
+}
+
+.about-objective {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  color: var(--ink-obsidian);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 40rem) {
+  .about-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.about-pillar-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-obsidian);
+  margin-block-end: 0.7rem;
+}
+
+.about-pillar-body {
+  font-size: 0.975rem;
+  line-height: 1.68;
+  color: var(--ink-obsidian-muted);
+}

@@ -1,0 +1,48 @@
+.desktop-cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.desktop-cursor.is-visible {
+  opacity: 1;
+}
+
+.desktop-cursor-ring {
+  position: absolute;
+  inset-block-start: -15px;
+  inset-inline-start: -15px;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(199, 232, 100, 0.55);
+  mix-blend-mode: difference;
+  transition:
+    transform 0.24s var(--ease-editorial),
+    border-color 0.24s ease;
+}
+
+.desktop-cursor-dot {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: -2px;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background-color: var(--accent-lime);
+}
+
+.desktop-cursor.is-interactive .desktop-cursor-ring {
+  transform: scale(1.65);
+  border-color: rgba(95, 212, 200, 0.85);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 60rem), (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .desktop-cursor {
+    display: none;
+  }
+}

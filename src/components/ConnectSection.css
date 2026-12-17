@@ -1,0 +1,191 @@
+.connect-section {
+  position: relative;
+  overflow: clip;
+  border-block-end: 1px solid var(--rule-dark);
+}
+
+.connect-ambient {
+  position: absolute;
+  inset: auto auto -25% -10%;
+  inline-size: min(44rem, 80vw);
+  block-size: min(44rem, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(199, 232, 100, 0.065) 0%,
+    rgba(95, 212, 200, 0.04) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.connect-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.connect-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.5rem + 3.6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-inline-size: 16ch;
+  margin-block-end: 1.25rem;
+}
+
+.connect-heading em {
+  font-style: italic;
+  color: var(--accent-lime);
+}
+
+.connect-subtitle {
+  max-inline-size: 38rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-ivory-muted);
+}
+
+.connect-panel {
+  background-color: var(--bg-obsidian-elevated);
+  border: 1px solid var(--rule-dark-strong);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.connect-email-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-end: 2rem;
+  border-block-end: 1px solid var(--rule-dark);
+}
+
+.connect-email-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-teal-light);
+}
+
+.connect-mail-icon {
+  flex-shrink: 0;
+}
+
+.connect-email-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.connect-email-link {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.05rem + 1.8vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink-ivory);
+  overflow-wrap: anywhere;
+  border-block-end: 1px solid var(--rule-dark-strong);
+  padding-block-end: 0.25rem;
+  transition:
+    color 0.25s var(--ease-editorial),
+    border-color 0.25s var(--ease-editorial);
+}
+
+.connect-email-link:hover {
+  color: var(--accent-lime);
+  border-block-end-color: var(--accent-lime);
+}
+
+.copy-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 5.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgba(244, 240, 230, 0.04);
+  border: 1px solid var(--rule-dark-strong);
+  border-radius: var(--radius-sharp);
+  color: var(--ink-ivory);
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease-editorial),
+    background-color 0.25s var(--ease-editorial),
+    color 0.25s var(--ease-editorial);
+}
+
+.copy-email-btn:hover {
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+}
+
+.copy-email-btn[data-copied] {
+  border-color: var(--accent-lime);
+  background-color: var(--accent-lime-muted);
+  color: var(--accent-lime);
+}
+
+.copy-email-btn[data-failed] {
+  border-color: #f87171;
+  color: #fca5a5;
+}
+
+.copy-status-bubble {
+  position: absolute;
+  inset-block-end: calc(100% + 0.55rem);
+  inset-inline-end: 0;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--ink-ivory);
+  color: var(--ink-obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  border-radius: var(--radius-sharp);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-email-btn[data-copied] + .copy-status-bubble,
+.copy-email-btn[data-failed] + .copy-status-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.connect-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 30rem) {
+  .connect-actions .btn-primary,
+  .connect-actions .btn-secondary {
+    width: 100%;
+  }
+}

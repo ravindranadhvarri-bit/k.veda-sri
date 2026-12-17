@@ -1,0 +1,219 @@
+.skills-section {
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.skills-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 58rem) {
+  .skills-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.skills-header-note {
+  max-inline-size: 24rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-obsidian-muted);
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .skills-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+  }
+}
+
+.skills-index-list {
+  border-block-start: 1px solid var(--rule-light);
+}
+
+.skills-index-item {
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.skill-row-btn {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1rem 1.35rem 1.15rem;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-editorial);
+}
+
+.skill-row-btn:hover,
+.skill-row-btn.is-selected {
+  background-color: var(--bg-ivory-elevated);
+}
+
+.skill-active-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  background-color: var(--accent-teal-dark);
+}
+
+.skill-row-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-obsidian-subtle);
+  transition: color 0.25s ease;
+}
+
+.skill-row-btn.is-selected .skill-row-num {
+  color: var(--accent-teal-dark);
+  font-weight: 500;
+}
+
+.skill-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.skill-row-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ink-obsidian);
+}
+
+.skill-row-detail {
+  font-size: 0.92rem;
+  color: var(--ink-obsidian-muted);
+}
+
+.skill-row-arrow {
+  color: var(--ink-obsidian-subtle);
+  opacity: 0.55;
+  transition:
+    transform 0.25s var(--ease-editorial),
+    opacity 0.25s ease,
+    color 0.25s ease;
+}
+
+.skill-row-btn:hover .skill-row-arrow,
+.skill-row-btn.is-selected .skill-row-arrow {
+  opacity: 1;
+  color: var(--accent-teal-dark);
+  transform: translate(2px, -2px);
+}
+
+.skill-dossier {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-ivory);
+  border: 1px solid var(--ink-obsidian);
+  border-radius: var(--radius-sharp);
+  padding: clamp(1.65rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 60rem) {
+  .skill-dossier {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 2rem);
+  }
+}
+
+.skill-dossier-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.4rem;
+}
+
+.skill-dossier-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-lime);
+}
+
+.skill-dossier-domain {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-teal-light);
+}
+
+.skill-dossier-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink-ivory);
+  margin-block-end: 0.65rem;
+}
+
+.skill-dossier-lead {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-ivory-muted);
+}
+
+.skill-dossier-divider {
+  inline-size: 100%;
+  block-size: 1px;
+  background-color: var(--rule-dark);
+  margin-block: 1.5rem;
+}
+
+.skill-dossier-subhead {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-subtle);
+  margin-block-end: 1rem;
+}
+
+.skill-focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.skill-focus-item {
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-ivory);
+}
+
+.skill-focus-marker {
+  inline-size: 0.45rem;
+  block-size: 1px;
+  background-color: var(--accent-lime);
+  transform: translateY(-0.22rem);
+}
+
+@media (forced-colors: active) {
+  .skill-row-btn.is-selected {
+    outline: 2px solid Highlight;
+  }
+}

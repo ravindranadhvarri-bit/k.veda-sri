@@ -1,0 +1,104 @@
+.interests-section {
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.interests-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 58rem) {
+  .interests-layout {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.35fr);
+  }
+
+  .interests-intro {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 2rem);
+  }
+}
+
+.interests-lead {
+  margin-block-start: 1.5rem;
+  max-inline-size: 30ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-obsidian-muted);
+}
+
+.interests-list {
+  border-block-start: 1px solid var(--rule-light);
+}
+
+.interest-item {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-block-end: 1px solid var(--rule-light);
+  transition: padding-inline-start 0.3s var(--ease-editorial);
+}
+
+@media (hover: hover) {
+  .interest-item:hover {
+    padding-inline-start: 0.45rem;
+  }
+}
+
+.interest-item.is-featured {
+  background-color: var(--bg-ivory-elevated);
+  padding-inline: 1.25rem;
+  border-block-end-color: var(--ink-obsidian);
+}
+
+@media (min-width: 44rem) {
+  .interest-item.is-featured {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.interest-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-teal-dark);
+}
+
+.interest-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink-obsidian);
+  margin-block-end: 0.35rem;
+}
+
+.interest-note {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-obsidian-muted);
+}
+
+.interest-action {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-teal-dark);
+  padding-block: 0.45rem;
+  border-block-end: 1px solid currentColor;
+  justify-self: start;
+}
+
+@media (min-width: 44rem) {
+  .interest-action {
+    grid-column: auto;
+  }
+}
